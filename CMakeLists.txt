@@ -4,17 +4,6 @@ cmake_minimum_required(VERSION 3.14)
 # Set your project's name and version
 project(MyRaylibProject VERSION 1.0.0 LANGUAGES C CXX)
 
-# Use the litoli Debian SDK as sysroot when LITOLI_SDK env var is set
-if(DEFINED ENV{LITOLI_SDK})
-  set(CMAKE_SYSROOT "$ENV{LITOLI_SDK}")
-  set(CMAKE_LIBRARY_ARCHITECTURE "x86_64-linux-gnu")
-  set(CMAKE_LIBRARY_PATH "$ENV{LITOLI_SDK}/usr/lib/x86_64-linux-gnu")
-  set(CMAKE_INCLUDE_PATH "$ENV{LITOLI_SDK}/usr/include")
-  add_compile_options(-D_GNU_SOURCE)
-  add_link_options("-Wl,--dynamic-linker=/lib64/ld-linux-x86-64.so.2")
-  message(STATUS "Using litoli SDK sysroot: ${CMAKE_SYSROOT}")
-endif()
-
 # download CPM.cmake
 file(
   DOWNLOAD
