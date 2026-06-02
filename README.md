@@ -41,23 +41,13 @@ export LITOLI_SDK=$HOME/litoli
 mkdir -p build && cd build
 
 cmake -G Ninja .. \
-  -DCMAKE_C_COMPILER="$CC" \
-  -DCMAKE_CXX_COMPILER="$CXX" \
-  -DCMAKE_AR="$AR" \
-  -DCMAKE_RANLIB="$RANLIB" \
   -DCMAKE_SYSROOT="$LITOLI_SDK" \
   -DCMAKE_C_COMPILER_TARGET=x86_64-linux-gnu \
   -DCMAKE_CXX_COMPILER_TARGET=x86_64-linux-gnu \
-  -DCMAKE_C_FLAGS="-D_GNU_SOURCE" \
-  -DCMAKE_CXX_FLAGS="-D_GNU_SOURCE" \
   -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld -Wl,--allow-shlib-undefined -Wl,--dynamic-linker=/lib64/ld-linux-x86-64.so.2" \
   -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld -Wl,--allow-shlib-undefined" \
   -DCMAKE_C_COMPILER_WORKS=ON \
   -DCMAKE_CXX_COMPILER_WORKS=ON \
-  -DCMAKE_FIND_ROOT_PATH="$LITOLI_SDK" \
-  -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY \
-  -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY \
-  -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY \
   -DCMAKE_LIBRARY_PATH="$LITOLI_SDK/usr/lib/x86_64-linux-gnu" \
   -DCMAKE_INCLUDE_PATH="$LITOLI_SDK/usr/include"
 
@@ -110,4 +100,12 @@ tar --zstd -xf litoli-bookworm-x86_64-unknown-linux-gnu.tar.zst -C $HOME/litoli
 export LITOLI_SDK=$HOME/litoli
 export CC=clang CXX=clang++ AR=llvm-ar RANLIB=llvm-ranlib
 # …then run the cmake invocation from §2 unchanged.
+```
+
+may need additionally (?):
+```
+  -DCMAKE_FIND_ROOT_PATH="$LITOLI_SDK" \
+  -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY \
+  -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY \
+  -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY
 ```
