@@ -49,7 +49,8 @@ cmake -G Ninja .. \
   -DCMAKE_C_COMPILER_WORKS=ON \
   -DCMAKE_CXX_COMPILER_WORKS=ON \
   -DCMAKE_LIBRARY_PATH="$LITOLI_SDK/usr/lib/x86_64-linux-gnu" \
-  -DCMAKE_INCLUDE_PATH="$LITOLI_SDK/usr/include"
+  -DCMAKE_INCLUDE_PATH="$LITOLI_SDK/usr/include" \
+  -DCPM_SOURCE_CACHE="$HOME/.cache/CPM"
 
 ninja
 ./MyRaylibProject
