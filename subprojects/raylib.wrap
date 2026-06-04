@@ -1,0 +1,7 @@
+[wrap-git]
+url = https://github.com/raysan5/raylib.git
+revision = 6.0
+method = cmake
+
+[provide]
+raylib = raylib_dep

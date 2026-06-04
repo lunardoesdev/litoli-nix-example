@@ -1,3 +1,8 @@
 build
 .cache
 .xmake
+subprojects/packagecache
+subprojects/*.cache
+meson-
+builddir
+bb
